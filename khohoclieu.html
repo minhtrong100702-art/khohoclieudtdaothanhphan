@@ -1,0 +1,1562 @@
+<!doctype html>
+<html lang="vi" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kho Học Liệu Số Trang Phục Dao Thanh Phán</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    
+    * {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    }
+    
+    body, html {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+    
+    .emoji {
+      font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji', sans-serif !important;
+      font-style: normal !important;
+      font-weight: normal !important;
+      font-variant: normal !important;
+      text-transform: none !important;
+      line-height: 1 !important;
+      display: inline-block;
+    }
+    
+    .pattern-bg {
+      background-image: 
+        repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(139, 0, 0, 0.03) 10px, rgba(139, 0, 0, 0.03) 20px);
+    }
+    
+    .category-card {
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .category-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+      transition: left 0.5s ease;
+    }
+    
+    .category-card:hover::before {
+      left: 100%;
+    }
+    
+    .category-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(139, 0, 0, 0.2);
+    }
+    
+    .video-card {
+      transition: all 0.3s ease;
+    }
+    
+    .video-card:hover {
+      transform: scale(1.02);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+    }
+    
+    .nav-btn {
+      transition: all 0.3s ease;
+    }
+    
+    .nav-btn:hover {
+      transform: scale(1.05);
+    }
+    
+    .section-enter {
+      animation: fadeInUp 0.6s ease-out;
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .external-link-icon {
+      display: inline-block;
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+
+    .quiz-option {
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .quiz-option:hover {
+      transform: translateX(5px);
+      background-color: #f0fdf4;
+    }
+
+    .quiz-option.selected {
+      background-color: #dbeafe;
+      border-color: #3b82f6;
+    }
+
+    .quiz-option.correct {
+      background-color: #dcfce7;
+      border-color: #22c55e;
+    }
+
+    .quiz-option.incorrect {
+      background-color: #fee2e2;
+      border-color: #ef4444;
+    }
+
+    .upload-area {
+      border: 3px dashed #cbd5e1;
+      transition: all 0.3s ease;
+    }
+
+    .upload-area:hover {
+      border-color: #6366f1;
+      background-color: #f0f9ff;
+    }
+
+    .upload-area.drag-over {
+      border-color: #6366f1;
+      background-color: #e0f2fe;
+    }
+
+    .spinner {
+      border: 3px solid #f3f4f6;
+      border-top: 3px solid #6366f1;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div id="app" class="w-full h-full overflow-auto bg-gradient-to-br from-amber-50 via-red-50 to-orange-50">
+   <header class="w-full bg-gradient-to-r from-red-800 to-red-900 text-white shadow-lg sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-6 py-6">
+     <h1 id="main-title" class="text-4xl font-bold text-center tracking-tight">Trang phục truyền thống Dao Thanh Phán xã Quảng Tân</h1>
+     <p class="text-center mt-2 text-red-100 text-lg">Bảo tồn và lan tỏa giá trị văn hóa truyền thống</p>
+    </div>
+   </header>
+   <nav class="w-full bg-white shadow-md sticky top-24 z-40">
+    <div class="max-w-6xl mx-auto px-6 py-4">
+     <div class="flex justify-center gap-4 flex-wrap"><button id="nav-intro" class="nav-btn px-6 py-2 bg-red-700 text-white rounded-full font-medium hover:bg-red-800"> Giới thiệu </button> <button id="nav-photo-library" class="nav-btn px-6 py-2 bg-amber-600 text-white rounded-full font-medium hover:bg-amber-700"> Thư viện ảnh </button> <button id="nav-video-library" class="nav-btn px-6 py-2 bg-orange-600 text-white rounded-full font-medium hover:bg-orange-700"> Thư viện video </button> <button id="nav-documents" class="nav-btn px-6 py-2 bg-teal-600 text-white rounded-full font-medium hover:bg-teal-700"> Tài liệu </button> <button id="nav-learning" class="nav-btn px-6 py-2 bg-green-600 text-white rounded-full font-medium hover:bg-green-700"> Góc học tập </button> <button id="nav-ai-assistant" class="nav-btn px-6 py-2 bg-indigo-600 text-white rounded-full font-medium hover:bg-indigo-700"> Trợ lý AI </button>
+     </div>
+    </div>
+   </nav>
+   <main class="w-full max-w-6xl mx-auto px-6 py-12">
+    <section id="intro-section" class="section-enter">
+     <div class="bg-white rounded-2xl shadow-lg p-8 mb-8 border-l-4 border-red-700">
+      <h2 id="intro-title" class="text-3xl font-bold text-red-900 mb-4 flex items-center gap-3"><span class="text-4xl emoji">📱</span> Giới thiệu về ứng dụng</h2>
+      <div class="prose max-w-none text-gray-700 leading-relaxed space-y-4">
+       <p class="text-lg"><strong>Kho học liệu số trang phục dân tộc Dao Thanh Phán</strong> là ứng dụng giáo dục văn hóa, số hóa và bảo tồn trang phục truyền thống của người Dao Thanh Phán.</p>
+       <p>Ứng dụng phục vụ cho:</p>
+       <ul class="space-y-2 ml-6">
+        <li class="flex items-start gap-2"><span class="text-red-700 font-bold">•</span> <span>Dạy học trong nhà trường trung học cơ sở - trung học phổ thông</span></li>
+        <li class="flex items-start gap-2"><span class="text-red-700 font-bold">•</span> <span>Hoạt động trải nghiệm giáo dục địa phương</span></li>
+        <li class="flex items-start gap-2"><span class="text-red-700 font-bold">•</span> <span>Nghiên cứu văn hóa dân tộc</span></li>
+        <li class="flex items-start gap-2"><span class="text-red-700 font-bold">•</span> <span>Bồi dưỡng tình yêu quê hương cho thế hệ trẻ</span></li>
+       </ul>
+      </div>
+     </div>
+     <div class="bg-white rounded-2xl shadow-lg p-8 border-l-4 border-amber-600">
+      <h2 id="costume-title" class="text-3xl font-bold text-amber-900 mb-4 flex items-center gap-3"><span class="text-4xl emoji">👘</span> Trang phục dân tộc Dao Thanh Phán</h2>
+      <div class="prose max-w-none text-gray-700 leading-relaxed space-y-4">
+       <p class="text-lg">Trang phục truyền thống phản ánh đời sống và bản sắc cộng đồng người Dao Thanh Phán.</p>
+       <div class="bg-amber-50 p-5 rounded-lg border-l-4 border-amber-600">
+        <p class="mb-0">Gồm <strong>khăn đội đầu, áo, quần và đai lưng</strong>, màu chàm đậm kết hợp đỏ, trắng, vàng. Họa tiết thêu tay tinh xảo trên khăn, cổ áo, ống quần và đai lưng.</p>
+       </div>
+       <div class="grid md:grid-cols-3 gap-4">
+        <div class="bg-red-50 p-4 rounded-lg text-center border border-red-200">
+         <div class="text-3xl mb-2 emoji">
+          👐
+         </div>
+         <div class="font-semibold text-red-900">
+          Lao động thủ công
+         </div>
+         <p class="text-sm text-red-700 mt-2 mb-0">Kiên trì khéo léo</p>
+        </div>
+        <div class="bg-amber-50 p-4 rounded-lg text-center border border-amber-200">
+         <div class="text-3xl mb-2 emoji">
+          🧵
+         </div>
+         <div class="font-semibold text-amber-900">
+          Kỹ thuật tinh xảo
+         </div>
+         <p class="text-sm text-amber-700 mt-2 mb-0">May thêu tỉ mỉ</p>
+        </div>
+        <div class="bg-orange-50 p-4 rounded-lg text-center border border-orange-200">
+         <div class="text-3xl mb-2 emoji">
+          📚
+         </div>
+         <div class="font-semibold text-orange-900">
+          Tri thức truyền thống
+         </div>
+         <p class="text-sm text-orange-700 mt-2 mb-0">Qua nhiều thế hệ</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section>
+    <section id="photo-library-section" class="hidden">
+     <div class="bg-white rounded-2xl shadow-lg p-8 mb-8">
+      <h2 id="photo-library-title" class="text-3xl font-bold text-amber-900 mb-6 flex items-center gap-3"><span class="text-4xl emoji">🖼️</span> Thư viện ảnh</h2>
+      <p class="text-gray-600 mb-8 text-lg">Thư viện ảnh phân loại rõ ràng dễ khai thác cho dạy học.</p>
+      <div class="mb-8">
+       <h3 class="text-2xl font-bold text-red-800 mb-6 flex items-center gap-2"><span class="emoji">👗</span> Danh mục Trang phục</h3>
+       <div class="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto"><a href="https://drive.google.com/drive/folders/1yMOtT44aC-d3qR2YiqdyfvvpCPgCom3n" target="_blank" rel="noopener noreferrer" class="category-card bg-gradient-to-br from-purple-50 to-purple-100 rounded-xl p-8 cursor-pointer shadow-md block no-underline">
+         <div class="flex items-center justify-center mb-4" style="height: 80px;"><span class="emoji" style="font-size: 64px; line-height: 1;">👗</span>
+         </div><h4 class="font-bold text-purple-900 text-center mb-2 text-xl">Lễ phục</h4><p class="text-sm text-purple-700 text-center mb-3">Trang phục trang trọng cho nghi lễ quan trọng</p>
+         <div class="mt-4 pt-4 border-t border-purple-300">
+          <p class="text-xs text-purple-600 text-center font-semibold flex items-center justify-center gap-1">Xem thư viện ảnh 
+           <svg class="w-3 h-3 external-link-icon" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+           </svg></p>
+         </div></a> <a href="https://drive.google.com/drive/folders/1J3ErUgIvfghiNEn_v-YjAbIQI_OlmuSJ" target="_blank" rel="noopener noreferrer" class="category-card bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl p-8 cursor-pointer shadow-md block no-underline">
+         <div class="flex items-center justify-center mb-4" style="height: 80px;"><span class="emoji" style="font-size: 64px; line-height: 1;">👕</span>
+         </div><h4 class="font-bold text-blue-900 text-center mb-2 text-xl">Trang phục hàng ngày</h4><p class="text-sm text-blue-700 text-center mb-3">Trang phục sinh hoạt của nam nữ và trẻ em</p>
+         <div class="mt-4 pt-4 border-t border-blue-300">
+          <p class="text-xs text-blue-600 text-center font-semibold flex items-center justify-center gap-1">Xem thư viện ảnh 
+           <svg class="w-3 h-3 external-link-icon" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+           </svg></p>
+         </div></a>
+       </div>
+      </div>
+      <div class="mb-8">
+       <h3 class="text-2xl font-bold text-red-800 mb-4 flex items-center gap-2"><span class="emoji">🎨</span> Họa tiết hoa văn</h3>
+       <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6"><a href="https://drive.google.com/drive/folders/1WYw4IL6zgWdgyBs-5S1jkMjgO-RqVOYx" target="_blank" rel="noopener noreferrer" class="category-card bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl p-6 cursor-pointer shadow-md block no-underline">
+         <div class="flex items-center justify-center mb-4" style="height: 64px;"><span class="emoji" style="font-size: 56px; line-height: 1;">👖</span>
+         </div><h4 class="font-bold text-blue-900 text-center mb-2 text-lg">Chân quần</h4><p class="text-sm text-blue-700 text-center mb-2">Viền hoa văn ống quần</p><p class="text-xs text-blue-600 text-center font-semibold flex items-center justify-center gap-1 mt-2">Xem ảnh 
+          <svg class="w-3 h-3 external-link-icon" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+          </svg></p></a> <a href="https://drive.google.com/drive/folders/1pdhvCCMU5GDgx6vCmMEGUlZvraVlkvOE" target="_blank" rel="noopener noreferrer" class="category-card bg-gradient-to-br from-amber-50 to-amber-100 rounded-xl p-6 cursor-pointer shadow-md block no-underline">
+         <div class="flex items-center justify-center mb-4" style="height: 64px;"><span class="emoji" style="font-size: 56px; line-height: 1;">👔</span>
+         </div><h4 class="font-bold text-amber-900 text-center mb-2 text-lg">Nẹp cổ áo</h4><p class="text-sm text-amber-700 text-center mb-2">Viền cổ và ngực áo</p><p class="text-xs text-amber-600 text-center font-semibold flex items-center justify-center gap-1 mt-2">Xem ảnh 
+          <svg class="w-3 h-3 external-link-icon" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+          </svg></p></a> <a href="https://drive.google.com/drive/folders/1dQCbsT5PDMqsj323KzFAL0XBjm35SmUd" target="_blank" rel="noopener noreferrer" class="category-card bg-gradient-to-br from-red-50 to-red-100 rounded-xl p-6 cursor-pointer shadow-md block no-underline">
+         <div class="flex items-center justify-center mb-4" style="height: 64px;"><span class="emoji" style="font-size: 56px; line-height: 1;">🎗️</span>
+         </div><h4 class="font-bold text-red-900 text-center mb-2 text-lg">Đai lưng</h4><p class="text-sm text-red-700 text-center mb-2">Họa tiết thắt lưng</p><p class="text-xs text-red-600 text-center font-semibold flex items-center justify-center gap-1 mt-2">Xem ảnh 
+          <svg class="w-3 h-3 external-link-icon" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+          </svg></p></a> <a href="https://drive.google.com/drive/folders/1BYWUo95UUu9u0agV2no2COE3eZp7577Z" target="_blank" rel="noopener noreferrer" class="category-card bg-gradient-to-br from-purple-50 to-purple-100 rounded-xl p-6 cursor-pointer shadow-md block no-underline">
+         <div class="flex items-center justify-center mb-4" style="height: 64px;"><span class="emoji" style="font-size: 56px; line-height: 1;">🎩</span>
+         </div><h4 class="font-bold text-purple-900 text-center mb-2 text-lg">Khăn mũ</h4><p class="text-sm text-purple-700 text-center mb-2">Hoa văn khăn đầu</p><p class="text-xs text-purple-600 text-center font-semibold flex items-center justify-center gap-1 mt-2">Xem ảnh 
+          <svg class="w-3 h-3 external-link-icon" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+          </svg></p></a>
+       </div>
+      </div>
+      <div>
+       <h3 class="text-2xl font-bold text-red-800 mb-4 flex items-center gap-2"><span class="emoji">✂️</span> Hoạt động may thêu</h3>
+       <div class="flex justify-center"><a href="https://lnk.ink/uisNH" target="_blank" rel="noopener noreferrer" class="category-card bg-gradient-to-br from-indigo-50 to-purple-100 rounded-xl p-10 cursor-pointer shadow-md max-w-md w-full block no-underline">
+         <div class="flex items-center justify-center mb-6" style="height: 96px;"><span class="emoji" style="font-size: 80px; line-height: 1;">🧵</span>
+         </div><h4 class="font-bold text-indigo-900 text-center mb-3 text-2xl">Các hoạt động chính</h4><p class="text-sm text-indigo-700 text-center leading-relaxed mb-4">Dệt vải - Nhuộm chàm - Thêu hoa văn - Hoàn thiện trang phục</p>
+         <div class="mt-4 pt-4 border-t border-indigo-300">
+          <p class="text-xs text-indigo-600 text-center font-semibold flex items-center justify-center gap-1">Xem thư viện ảnh 
+           <svg class="w-3 h-3 external-link-icon" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+           </svg></p>
+         </div></a>
+       </div>
+      </div>
+     </div>
+    </section>
+    <section id="video-library-section" class="hidden">
+     <div class="bg-white rounded-2xl shadow-lg p-8">
+      <h2 id="video-library-title" class="text-3xl font-bold text-orange-900 mb-6 flex items-center gap-3"><span class="text-4xl emoji">🎬</span> <span>Thư viện video</span></h2>
+      <div>
+       <h3 class="text-2xl font-bold text-red-800 mb-6 flex items-center gap-2"><span class="emoji">🎥</span> <span>Video Truyền thống may thêu</span></h3>
+       <div class="flex justify-center"><a href="https://drive.google.com/drive/folders/1xV6N3NFGq-9VJMQwrYFNSI5CRW6hSeYY" target="_blank" rel="noopener noreferrer" class="video-card bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl p-8 shadow-md cursor-pointer block no-underline max-w-2xl w-full">
+         <div class="aspect-video bg-gradient-to-br from-blue-400 to-indigo-500 rounded-lg mb-6 flex items-center justify-center">
+          <div class="text-white text-8xl emoji">
+           ▶️
+          </div>
+         </div><h4 class="font-bold text-indigo-900 mb-3 text-2xl text-center">Video Truyền thống may thêu trang phục Dao Thanh Phán</h4><p class="text-sm text-indigo-700 mb-4 text-center leading-relaxed">Quy trình may và thêu trang phục truyền thống</p>
+         <div class="mt-4 pt-4 border-t border-indigo-300">
+          <p class="text-xs text-indigo-600 text-center font-semibold flex items-center justify-center gap-1">Xem video giới thiệu 
+           <svg class="w-3 h-3 external-link-icon" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+           </svg></p>
+         </div></a>
+       </div>
+      </div>
+     </div>
+    </section>
+    <section id="documents-section" class="hidden">
+     <div class="bg-white rounded-2xl shadow-lg p-8">
+      <h2 id="documents-title" class="text-3xl font-bold text-teal-900 mb-6 flex items-center gap-3"><span class="text-4xl emoji">📚</span> Tài liệu</h2>
+      <div class="grid md:grid-cols-2 gap-6"><a href="https://trang-phuc-dao-thanh-pha-yhf6bdg.gamma.site/" target="_blank" rel="noopener noreferrer" class="category-card bg-gradient-to-br from-teal-50 to-cyan-100 rounded-xl p-8 cursor-pointer shadow-md block no-underline">
+        <div class="text-7xl mb-5 text-center emoji">
+         📚
+        </div><h3 class="text-2xl font-bold text-teal-900 text-center mb-4">Trang web về Trang phục</h3><p class="text-base text-teal-700 text-center leading-relaxed mb-5">Tài liệu nghiên cứu khoa học</p>
+        <ul class="space-y-2 text-sm text-teal-800 mb-5">
+         <li class="flex items-start gap-3"><span class="text-teal-600 text-lg emoji">📄</span> <span>Bài nghiên cứu về trang phục</span></li>
+         <li class="flex items-start gap-3"><span class="text-teal-600 text-lg emoji">👩‍🏫</span> <span>Hướng dẫn giáo viên</span></li>
+         <li class="flex items-start gap-3"><span class="text-teal-600 text-lg emoji">📗</span> <span>Từ điển thuật ngữ</span></li>
+        </ul>
+        <div class="mt-4 pt-4 border-t border-teal-300">
+         <p class="text-xs text-teal-600 text-center font-semibold flex items-center justify-center gap-1">Xem tài liệu 
+          <svg class="w-3 h-3 external-link-icon" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+          </svg></p>
+        </div></a> <a href="https://drive.google.com/drive/folders/1JAu7R9QfZeyTeo1FlXEvG1cUfjHfYazH" target="_blank" rel="noopener noreferrer" class="category-card bg-gradient-to-br from-blue-50 to-indigo-100 rounded-xl p-8 cursor-pointer shadow-md block no-underline">
+        <div class="text-7xl mb-5 text-center emoji">
+         📁
+        </div><h3 class="text-2xl font-bold text-indigo-900 text-center mb-4">Thư viện tài liệu</h3><p class="text-base text-indigo-700 text-center leading-relaxed mb-5">Bộ sưu tập tài liệu số</p>
+        <ul class="space-y-2 text-sm text-indigo-800 mb-5">
+         <li class="flex items-start gap-3"><span class="text-indigo-600 text-lg emoji">🖼️</span> <span>Hình ảnh chất lượng cao</span></li>
+         <li class="flex items-start gap-3"><span class="text-indigo-600 text-lg emoji">🎥</span> <span>Video giới thiệu</span></li>
+         <li class="flex items-start gap-3"><span class="text-indigo-600 text-lg emoji">📝</span> <span>Bài viết nghiên cứu</span></li>
+        </ul>
+        <div class="mt-4 pt-4 border-t border-indigo-300">
+         <p class="text-xs text-indigo-600 text-center font-semibold flex items-center justify-center gap-1">Xem thư viện 
+          <svg class="w-3 h-3 external-link-icon" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+          </svg></p>
+        </div></a>
+      </div>
+     </div>
+    </section>
+    <section id="learning-section" class="hidden">
+     <div class="bg-white rounded-2xl shadow-lg p-8">
+      <h2 id="learning-title" class="text-3xl font-bold text-green-900 mb-6 flex items-center gap-3"><span class="text-4xl emoji">🎯</span> Góc học tập</h2>
+      <p class="text-gray-600 mb-8 text-lg">Học tập qua trắc nghiệm và trò chơi phối đồ</p>
+      <div id="mode-selector" class="grid md:grid-cols-2 gap-6 mb-8"><button id="quiz-mode-btn" class="learning-mode-card bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl p-8 cursor-pointer shadow-md border-2 border-blue-300 transition-all hover:scale-105">
+        <div class="text-7xl mb-4 text-center emoji">
+         📝
+        </div><h3 class="text-2xl font-bold text-blue-900 text-center mb-2">Trắc nghiệm</h3><p class="text-blue-700 text-center">Kiểm tra kiến thức</p></button> <button id="game-mode-btn" class="learning-mode-card bg-gradient-to-br from-purple-50 to-purple-100 rounded-xl p-8 cursor-pointer shadow-md border-2 border-purple-300 transition-all hover:scale-105">
+        <div class="text-7xl mb-4 text-center emoji">
+         🎮
+        </div><h3 class="text-2xl font-bold text-purple-900 text-center mb-2">Game phối đồ</h3><p class="text-purple-700 text-center">Tìm bộ phận phù hợp</p></button>
+      </div>
+      <div id="quiz-container" class="hidden">
+       <div class="mb-6 bg-green-50 p-4 rounded-lg border-l-4 border-green-600">
+        <div class="flex justify-between items-center mb-2"><span class="font-semibold text-green-900">Tiến độ</span> <span class="text-green-700" id="quiz-progress">Câu 0/20</span>
+        </div>
+        <div class="w-full bg-gray-200 rounded-full h-3">
+         <div id="quiz-progress-bar" class="bg-green-600 h-3 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+       </div>
+       <div id="question-container" class="mb-8">
+        <div class="bg-gradient-to-br from-green-50 to-emerald-50 p-6 rounded-xl border-2 border-green-200 mb-6">
+         <h3 class="text-xl font-bold text-green-900 mb-4" id="question-text">Đang tải câu hỏi...</h3>
+        </div>
+        <div id="options-container" class="space-y-3">
+        </div>
+       </div>
+       <div id="feedback-container" class="hidden mb-6">
+        <div id="feedback-message" class="p-4 rounded-lg"></div>
+       </div>
+       <div class="flex justify-between items-center"><button id="prev-btn" class="px-6 py-3 bg-gray-300 text-gray-700 rounded-lg font-semibold hover:bg-gray-400 transition-all" disabled> Câu trước </button> <button id="next-btn" class="px-6 py-3 bg-green-600 text-white rounded-lg font-semibold hover:bg-green-700 transition-all" disabled> Câu tiếp theo </button> <button id="submit-btn" class="hidden px-6 py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition-all"> Nộp bài </button>
+       </div>
+      </div>
+      <div id="results-container" class="hidden">
+       <div class="text-center">
+        <div class="text-8xl mb-6 emoji" id="results-emoji">
+         🎉
+        </div>
+        <h3 class="text-3xl font-bold text-green-900 mb-4" id="results-title">Hoàn thành!</h3>
+        <div class="bg-green-50 p-8 rounded-xl border-2 border-green-200 mb-6">
+         <p class="text-6xl font-bold text-green-600 mb-2" id="results-score">0/20</p>
+         <p class="text-xl text-green-700" id="results-percentage">0%</p>
+        </div>
+        <p class="text-lg text-gray-700 mb-6" id="results-message">Tuyệt vời!</p><button id="restart-quiz-btn" class="px-8 py-4 bg-green-600 text-white rounded-lg font-semibold hover:bg-green-700 transition-all text-lg"> Làm lại </button>
+       </div>
+      </div>
+      <div id="game-container" class="hidden">
+       <div class="mb-6 bg-purple-50 p-4 rounded-lg border-l-4 border-purple-600">
+        <div class="flex justify-between items-center mb-2"><span class="font-semibold text-purple-900">Điểm số</span> <span class="text-purple-700 text-2xl font-bold" id="game-score">0</span>
+        </div>
+        <div class="flex justify-between items-center"><span class="font-semibold text-purple-900">Cấp độ</span> <span class="text-purple-700" id="game-level">1/10</span>
+        </div>
+       </div>
+       <div class="bg-gradient-to-br from-purple-50 to-pink-50 p-6 rounded-xl border-2 border-purple-200 mb-6">
+        <h3 class="text-xl font-bold text-purple-900 mb-3">Nhiệm vụ</h3>
+        <p class="text-purple-800" id="game-instruction">Chọn bộ phận trang phục phù hợp!</p>
+       </div>
+       <div class="mb-8">
+        <div class="bg-gradient-to-br from-indigo-50 to-blue-50 rounded-xl p-8 border-2 border-indigo-200">
+         <h4 class="text-lg font-bold text-indigo-900 mb-4 text-center">Tìm kiếm:</h4>
+         <div class="bg-white p-6 rounded-lg shadow-inner mb-6">
+          <p class="text-xl text-gray-800 text-center font-semibold" id="target-description">Đang tải...</p>
+         </div>
+         <div class="grid grid-cols-2 md:grid-cols-4 gap-4" id="game-options">
+         </div>
+        </div>
+       </div>
+       <div id="game-feedback" class="hidden mb-6">
+        <div id="game-feedback-message" class="p-6 rounded-lg text-center"></div>
+       </div>
+       <div class="flex justify-center gap-4"><button id="game-next-btn" class="hidden px-8 py-4 bg-purple-600 text-white rounded-lg font-semibold hover:bg-purple-700 transition-all text-lg"> Câu tiếp theo </button>
+       </div>
+      </div>
+      <div id="game-results-container" class="hidden">
+       <div class="text-center">
+        <div class="text-8xl mb-6 emoji" id="game-results-emoji">
+         🎉
+        </div>
+        <h3 class="text-3xl font-bold text-purple-900 mb-4" id="game-results-title">Hoàn thành!</h3>
+        <div class="bg-purple-50 p-8 rounded-xl border-2 border-purple-200 mb-6">
+         <p class="text-6xl font-bold text-purple-600 mb-2" id="game-results-score">0</p>
+         <p class="text-xl text-purple-700">điểm</p>
+        </div>
+        <p class="text-lg text-gray-700 mb-6" id="game-results-message">Xuất sắc!</p><button id="restart-game-btn" class="px-8 py-4 bg-purple-600 text-white rounded-lg font-semibold hover:bg-purple-700 transition-all text-lg"> Chơi lại </button>
+       </div>
+      </div>
+     </div>
+    </section>
+    <section id="ai-assistant-section" class="hidden">
+     <div class="bg-white rounded-2xl shadow-lg p-8">
+      <h2 id="ai-title" class="text-3xl font-bold text-indigo-900 mb-6 flex items-center gap-3"><span class="text-4xl emoji">🤖</span> Trợ lý AI - Nhận diện trang phục</h2>
+      <p class="text-gray-600 mb-8 text-lg">Tải ảnh trang phục lên và AI sẽ phân tích đặc điểm</p>
+      <div class="bg-gradient-to-r from-blue-50 to-indigo-50 p-6 rounded-xl border-l-4 border-indigo-600 mb-8">
+       <div class="flex items-start gap-4">
+        <div class="text-4xl emoji">
+         🔍
+        </div>
+        <div>
+         <h3 class="font-bold text-indigo-900 mb-2 text-lg">Công nghệ nhận diện thông minh</h3>
+         <p class="text-indigo-800 text-sm leading-relaxed">Trợ lý AI sử dụng công nghệ nhận diện hình ảnh. Hệ thống nhận diện: Khăn đội đầu, Nẹp cổ áo, Chân quần, Đai lưng, Lễ phục, Trang phục hàng ngày.</p>
+        </div>
+       </div>
+      </div>
+      <div id="upload-section">
+       <div id="upload-area" class="upload-area bg-gradient-to-br from-indigo-50 to-purple-50 rounded-xl p-12 text-center cursor-pointer mb-6">
+        <div class="text-7xl mb-4 emoji">
+         📷
+        </div>
+        <h3 class="text-xl font-bold text-indigo-900 mb-2">Chọn hoặc kéo thả ảnh vào đây</h3>
+        <p class="text-gray-600 mb-4">Hỗ trợ JPG, PNG, WEBP (tối đa 5MB)</p><input type="file" id="image-input" accept="image/*" class="hidden"> <button id="select-image-btn" class="px-6 py-3 bg-indigo-600 text-white rounded-lg font-semibold hover:bg-indigo-700 transition-all"> Chọn ảnh </button>
+       </div>
+       <div class="bg-indigo-50 p-4 rounded-lg border-l-4 border-indigo-600">
+        <p class="text-sm text-indigo-800"><strong>Mẹo:</strong> Chụp ảnh rõ nét để AI phân tích chính xác hơn.</p>
+       </div>
+      </div>
+      <div id="analysis-section" class="hidden">
+       <div class="mb-6">
+        <h3 class="text-xl font-bold text-indigo-900 mb-4">Ảnh đã tải lên</h3>
+        <div class="flex justify-center mb-4">
+         <div class="relative"><img id="preview-image" src="" alt="Preview" class="max-w-full max-h-96 rounded-lg shadow-lg"> <button id="remove-image-btn" class="absolute top-2 right-2 bg-red-600 text-white rounded-full w-8 h-8 flex items-center justify-center hover:bg-red-700 transition-all"> ✕ </button>
+         </div>
+        </div>
+       </div>
+       <div id="loading-state" class="text-center py-12">
+        <div class="spinner mx-auto mb-4"></div>
+        <p class="text-lg text-indigo-700 font-semibold">Đang phân tích ảnh...</p>
+        <p class="text-sm text-gray-600 mt-2">Hệ thống đang nhận diện</p>
+       </div>
+       <div id="analysis-results" class="hidden">
+        <h3 class="text-xl font-bold text-indigo-900 mb-4 flex items-center gap-2"><span class="emoji">✨</span> Kết quả phân tích</h3>
+        <div class="bg-purple-50 p-6 rounded-xl border-l-4 border-purple-600 mb-4">
+         <h4 class="font-bold text-purple-900 mb-2 flex items-center gap-2"><span class="emoji">👔</span> Loại trang phục</h4>
+         <p class="text-purple-800" id="costume-type">Đang phân tích...</p>
+        </div>
+        <div class="bg-blue-50 p-6 rounded-xl border-l-4 border-blue-600 mb-4">
+         <h4 class="font-bold text-blue-900 mb-2 flex items-center gap-2"><span class="emoji">🎨</span> Họa tiết và màu sắc</h4>
+         <p class="text-blue-800" id="patterns">Đang phân tích...</p>
+        </div>
+        <div class="bg-green-50 p-6 rounded-xl border-l-4 border-green-600 mb-4">
+         <h4 class="font-bold text-green-900 mb-2 flex items-center gap-2"><span class="emoji">🧵</span> Chất liệu và kỹ thuật</h4>
+         <p class="text-green-800" id="materials">Đang phân tích...</p>
+        </div>
+        <div class="bg-amber-50 p-6 rounded-xl border-l-4 border-amber-600 mb-4">
+         <h4 class="font-bold text-amber-900 mb-2 flex items-center gap-2"><span class="emoji">💎</span> Ý nghĩa văn hóa</h4>
+         <p class="text-amber-800" id="cultural-meaning">Đang phân tích...</p>
+        </div>
+        <div class="bg-indigo-50 p-6 rounded-xl border-l-4 border-indigo-600">
+         <h4 class="font-bold text-indigo-900 mb-2 flex items-center gap-2"><span class="emoji">ℹ️</span> Thông tin bổ sung</h4>
+         <p class="text-indigo-800" id="additional-info">Đang phân tích...</p>
+        </div>
+        <div class="mt-6 flex gap-4 justify-center"><button id="analyze-another-btn" class="px-6 py-3 bg-indigo-600 text-white rounded-lg font-semibold hover:bg-indigo-700 transition-all"> Phân tích ảnh khác </button>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section>
+   </main>
+   <footer class="w-full bg-red-900 text-white py-8 mt-12">
+    <div class="max-w-6xl mx-auto px-6">
+     <div class="bg-red-800 rounded-lg p-4 mb-6 border border-yellow-500">
+      <div class="flex items-center justify-center gap-6 flex-wrap">
+       <div class="flex items-center gap-3">
+        <div class="text-2xl emoji">
+         👥
+        </div>
+        <div>
+         <p class="text-yellow-300 text-xs font-semibold">Hôm nay</p>
+         <p class="text-2xl font-bold text-white" id="today-count">0</p>
+        </div>
+       </div>
+       <div class="hidden md:block w-px h-12 bg-yellow-500 opacity-50"></div>
+       <div class="flex items-center gap-3">
+        <div class="text-2xl emoji">
+         📊
+        </div>
+        <div>
+         <p class="text-yellow-300 text-xs font-semibold">Tháng này</p>
+         <p class="text-2xl font-bold text-white" id="month-count">0</p>
+        </div>
+       </div>
+       <div class="hidden md:block w-px h-12 bg-yellow-500 opacity-50"></div>
+       <div class="flex items-center gap-2 text-yellow-200 text-xs"><span class="emoji">🕒</span> <span id="last-updated">--</span>
+       </div>
+      </div>
+     </div>
+     <div class="text-center">
+      <p class="text-lg mb-2 text-yellow-300 font-semibold">Kho học liệu số trang phục Dao Thanh Phán</p>
+      <p class="text-yellow-300 text-base">Trường TH&amp;THCS Quảng An</p>
+     </div>
+    </div>
+   </footer>
+  </div>
+  <script>
+    const defaultConfig = {
+      main_title: 'Trang phục truyền thống Dao Thanh Phán xã Quảng Tân',
+      intro_title: 'Giới thiệu về ứng dụng',
+      costume_title: 'Trang phục dân tộc Dao Thanh Phán',
+      photo_library_title: 'Thư viện ảnh',
+      video_library_title: 'Thư viện video',
+      documents_title: 'Tài liệu',
+      learning_title: 'Góc học tập',
+      ai_title: 'Trợ lý AI - Nhận diện trang phục',
+      background_color: '#fef3c7',
+      primary_action_color: '#b91c1c',
+      text_color: '#1f2937',
+      secondary_surface_color: '#ffffff',
+      secondary_action_color: '#d97706',
+      font_family: 'Inter',
+      font_size: 16
+    };
+
+    const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    
+    function playCorrectSound() {
+      const notes = [523.25, 659.25, 783.99];
+      notes.forEach((freq, index) => {
+        const oscillator = audioContext.createOscillator();
+        const gainNode = audioContext.createGain();
+        
+        oscillator.connect(gainNode);
+        gainNode.connect(audioContext.destination);
+        
+        oscillator.frequency.value = freq;
+        oscillator.type = 'sine';
+        
+        const startTime = audioContext.currentTime + (index * 0.1);
+        gainNode.gain.setValueAtTime(0.3, startTime);
+        gainNode.gain.exponentialRampToValueAtTime(0.01, startTime + 0.3);
+        
+        oscillator.start(startTime);
+        oscillator.stop(startTime + 0.3);
+      });
+    }
+    
+    function playIncorrectSound() {
+      const oscillator = audioContext.createOscillator();
+      const gainNode = audioContext.createGain();
+      
+      oscillator.connect(gainNode);
+      gainNode.connect(audioContext.destination);
+      
+      oscillator.frequency.value = 200;
+      oscillator.type = 'sine';
+      
+      const startTime = audioContext.currentTime;
+      gainNode.gain.setValueAtTime(0.3, startTime);
+      gainNode.gain.exponentialRampToValueAtTime(0.01, startTime + 0.5);
+      
+      oscillator.start(startTime);
+      oscillator.stop(startTime + 0.5);
+    }
+
+    const quizData = [
+      {
+        question: "Làng nghề truyền thống của người Dao Thanh Phán xã Quảng Tân là gì?",
+        options: ["Nghề may thêu trang phục truyền thống", "Nghề đan lát", "Nghề gốm sứ", "Nghề rèn đúc"],
+        correct: 0,
+        explanation: "May thêu trang phục truyền thống là làng nghề đặc trưng của người Dao Thanh Phán"
+      },
+      {
+        question: "Màu sắc chủ đạo của trang phục Dao Thanh Phán là gì?",
+        options: ["Màu trắng", "Màu chàm đen", "Màu đỏ", "Màu xanh lá"],
+        correct: 1,
+        explanation: "Màu chàm đen là màu nền chủ đạo, tạo nên vẻ đẹp độc đáo"
+      },
+      {
+        question: "Họa tiết trên trang phục Dao Thanh Phán được tạo ra bằng kỹ thuật nào?",
+        options: ["In lụa", "Thêu tay", "Vẽ tay", "Dệt nổi"],
+        correct: 1,
+        explanation: "Họa tiết được thêu tay tỉ mỉ với nhiều màu sắc rực rỡ"
+      },
+      {
+        question: "Bộ phận nào sau đây KHÔNG phải là thành phần chính của trang phục Dao Thanh Phán?",
+        options: ["Khăn đội đầu", "Áo dài tay", "Giày cao gót", "Đai lưng"],
+        correct: 2,
+        explanation: "Giày cao gót không phải là bộ phận của trang phục truyền thống"
+      },
+      {
+        question: "Nguyên liệu chính để nhuộm màu chàm đen là gì?",
+        options: ["Lá chàm", "Vỏ cây", "Hoa màu", "Đất sét"],
+        correct: 0,
+        explanation: "Lá chàm được sử dụng để tạo màu chàm đen truyền thống"
+      },
+      {
+        question: "Họa tiết thêu trên trang phục Dao Thanh Phán thường lấy cảm hứng từ đâu?",
+        options: ["Động vật hoang dã", "Thiên nhiên và đời sống", "Các vị thần", "Biển cả"],
+        correct: 1,
+        explanation: "Họa tiết phản ánh thiên nhiên, hoa lá, và đời sống hàng ngày"
+      },
+      {
+        question: "Ai là người truyền dạy nghề may thêu cho thế hệ trẻ?",
+        options: ["Thầy giáo ở trường", "Người phụ nữ lớn tuổi trong gia đình", "Nghệ nhân từ thành phố", "Tự học qua sách"],
+        correct: 1,
+        explanation: "Nghề truyền thống được truyền từ bà, mẹ sang con cháu"
+      },
+      {
+        question: "Trang phục lễ phục Dao Thanh Phán thường được mặc trong dịp nào?",
+        options: ["Hàng ngày đi làm", "Các nghi lễ quan trọng và lễ hội", "Đi chợ", "Khi ngủ"],
+        correct: 1,
+        explanation: "Lễ phục dành cho các dịp trang trọng như cưới hỏi, lễ hội"
+      },
+      {
+        question: "Đai lưng trong trang phục Dao Thanh Phán có tác dụng gì?",
+        options: ["Chỉ để trang trí", "Giữ áo và làm điểm nhấn", "Đựng đồ vật", "Không có tác dụng"],
+        correct: 1,
+        explanation: "Đai lưng vừa giữ áo vừa là điểm nhấn với họa tiết đẹp"
+      },
+      {
+        question: "Màu sắc nào thường được dùng để thêu họa tiết trên nền chàm đen?",
+        options: ["Xám và nâu", "Đỏ, trắng, vàng", "Đen và xanh", "Hồng và tím"],
+        correct: 1,
+        explanation: "Màu đỏ, trắng, vàng tạo sự tương phản nổi bật trên nền đen"
+      },
+      {
+        question: "Quy trình nhuộm chàm cần bao nhiêu thời gian?",
+        options: ["Vài giờ", "1 ngày", "Nhiều ngày", "1 tuần"],
+        correct: 2,
+        explanation: "Nhuộm chàm cần nhiều ngày để đạt màu đen đậm và bền"
+      },
+      {
+        question: "Khăn đội đầu của phụ nữ Dao Thanh Phán có đặc điểm gì?",
+        options: ["Không có họa tiết", "Có thêu hoa văn tinh xảo", "Làm bằng nhựa", "Màu trắng thuần"],
+        correct: 1,
+        explanation: "Khăn đầu được thêu các họa tiết hoa văn rất đẹp và tỉ mỉ"
+      },
+      {
+        question: "Trang phục hàng ngày của Dao Thanh Phán khác lễ phục ở điểm nào?",
+        options: ["Giống hệt nhau", "Đơn giản hơn, ít họa tiết hơn", "Màu sắc sặc sỡ hơn", "Không có khác biệt"],
+        correct: 1,
+        explanation: "Trang phục hàng ngày đơn giản, tiện lợi cho sinh hoạt"
+      },
+      {
+        question: "Nẹp cổ áo có vị trí nằm ở đâu trên trang phục?",
+        options: ["Ở chân quần", "Ở cổ và ngực áo", "Ở tay áo", "Ở lưng áo"],
+        correct: 1,
+        explanation: "Nẹp cổ áo là phần viền họa tiết ở cổ và ngực áo"
+      },
+      {
+        question: "Vải sau khi nhuộm chàm cần được xử lý như thế nào?",
+        options: ["Giặt ngay bằng máy giặt", "Phơi nắng và giũ", "Để trong tủ lạnh", "Không cần xử lý"],
+        correct: 1,
+        explanation: "Vải cần được phơi nắng và giũ để màu bám và đều"
+      },
+      {
+        question: "Kỹ năng may thêu trang phục truyền thống thể hiện điều gì?",
+        options: ["Sự giàu có", "Sự kiên trì và khéo léo", "Địa vị xã hội", "Tuổi tác"],
+        correct: 1,
+        explanation: "May thêu đòi hỏi sự kiên nhẫn, tỉ mỉ và kỹ năng cao"
+      },
+      {
+        question: "Trang phục Dao Thanh Phán phản ánh điều gì?",
+        options: ["Xu hướng thời trang hiện đại", "Bản sắc văn hóa dân tộc", "Sự ảnh hưởng ngoại lai", "Phong cách phương Tây"],
+        correct: 1,
+        explanation: "Trang phục là biểu tượng văn hóa và bản sắc dân tộc"
+      },
+      {
+        question: "Họa tiết thêu ở chân quần thường có hình dạng như thế nào?",
+        options: ["Hình vuông lớn", "Viền hoa văn chạy dọc", "Không có họa tiết", "Chấm tròn nhỏ"],
+        correct: 1,
+        explanation: "Họa tiết chạy dọc theo ống quần tạo viền đẹp mắt"
+      },
+      {
+        question: "Tại sao cần bảo tồn nghề may thêu trang phục truyền thống?",
+        options: ["Để kiếm tiền", "Để giữ gìn bản sắc văn hóa cho thế hệ sau", "Vì luật pháp bắt buộc", "Không cần bảo tồn"],
+        correct: 1,
+        explanation: "Bảo tồn nghề truyền thống là giữ gìn di sản văn hóa dân tộc"
+      },
+      {
+        question: "Thế hệ trẻ người Dao Thanh Phán ngày nay có thái độ như thế nào với trang phục truyền thống?",
+        options: ["Hoàn toàn từ bỏ", "Vẫn tự hào và muốn gìn giữ", "Không quan tâm", "Chỉ mặc khi bắt buộc"],
+        correct: 1,
+        explanation: "Nhiều bạn trẻ vẫn tự hào và nỗ lực gìn giữ truyền thống"
+      }
+    ];
+
+    const gameData = [
+      {
+        target: "Khăn đội đầu với họa tiết thêu màu đỏ và vàng",
+        options: [
+          { emoji: "🎩", name: "Khăn đội đầu", correct: true },
+          { emoji: "👔", name: "Nẹp cổ áo", correct: false },
+          { emoji: "👖", name: "Chân quần", correct: false },
+          { emoji: "🎗️", name: "Đai lưng", correct: false }
+        ]
+      },
+      {
+        target: "Viền cổ và ngực áo có họa tiết thêu tinh xảo",
+        options: [
+          { emoji: "👔", name: "Nẹp cổ áo", correct: true },
+          { emoji: "🎩", name: "Khăn đội đầu", correct: false },
+          { emoji: "🎗️", name: "Đai lưng", correct: false },
+          { emoji: "👖", name: "Chân quần", correct: false }
+        ]
+      },
+      {
+        target: "Viền họa tiết chạy dọc theo ống quần",
+        options: [
+          { emoji: "👖", name: "Chân quần", correct: true },
+          { emoji: "🎗️", name: "Đai lưng", correct: false },
+          { emoji: "👔", name: "Nẹp cổ áo", correct: false },
+          { emoji: "🎩", name: "Khăn đội đầu", correct: false }
+        ]
+      },
+      {
+        target: "Dải vải thắt lưng có thêu hoa văn màu sắc",
+        options: [
+          { emoji: "🎗️", name: "Đai lưng", correct: true },
+          { emoji: "👖", name: "Chân quần", correct: false },
+          { emoji: "🎩", name: "Khăn đội đầu", correct: false },
+          { emoji: "👔", name: "Nẹp cổ áo", correct: false }
+        ]
+      },
+      {
+        target: "Trang phục trang trọng dành cho nghi lễ và lễ hội",
+        options: [
+          { emoji: "👗", name: "Lễ phục", correct: true },
+          { emoji: "👕", name: "Trang phục hàng ngày", correct: false },
+          { emoji: "🎩", name: "Khăn đội đầu", correct: false },
+          { emoji: "👖", name: "Chân quần", correct: false }
+        ]
+      },
+      {
+        target: "Trang phục đơn giản cho sinh hoạt hàng ngày",
+        options: [
+          { emoji: "👕", name: "Trang phục hàng ngày", correct: true },
+          { emoji: "👗", name: "Lễ phục", correct: false },
+          { emoji: "🎗️", name: "Đai lưng", correct: false },
+          { emoji: "👔", name: "Nẹp cổ áo", correct: false }
+        ]
+      },
+      {
+        target: "Bộ phận trang phục che đầu của phụ nữ",
+        options: [
+          { emoji: "🎩", name: "Khăn đội đầu", correct: true },
+          { emoji: "👔", name: "Nẹp cổ áo", correct: false },
+          { emoji: "👗", name: "Lễ phục", correct: false },
+          { emoji: "🎗️", name: "Đai lưng", correct: false }
+        ]
+      },
+      {
+        target: "Phần họa tiết trang trí ở phía trước áo",
+        options: [
+          { emoji: "👔", name: "Nẹp cổ áo", correct: true },
+          { emoji: "🎗️", name: "Đai lưng", correct: false },
+          { emoji: "👖", name: "Chân quần", correct: false },
+          { emoji: "🎩", name: "Khăn đội đầu", correct: false }
+        ]
+      },
+      {
+        target: "Bộ phận giúp giữ áo và làm điểm nhấn ở thắt lưng",
+        options: [
+          { emoji: "🎗️", name: "Đai lưng", correct: true },
+          { emoji: "👖", name: "Chân quần", correct: false },
+          { emoji: "👔", name: "Nẹp cổ áo", correct: false },
+          { emoji: "👕", name: "Trang phục hàng ngày", correct: false }
+        ]
+      },
+      {
+        target: "Họa tiết viền màu sắc ở phần dưới của quần",
+        options: [
+          { emoji: "👖", name: "Chân quần", correct: true },
+          { emoji: "🎗️", name: "Đai lưng", correct: false },
+          { emoji: "👔", name: "Nẹp cổ áo", correct: false },
+          { emoji: "👗", name: "Lễ phục", correct: false }
+        ]
+      }
+    ];
+
+    let currentQuestion = 0;
+    let userAnswers = [];
+    let quizStarted = false;
+    let currentGameLevel = 0;
+    let gameScore = 0;
+    let gameStarted = false;
+
+    function showSection(sectionName) {
+      const sections = ['intro', 'photo-library', 'video-library', 'documents', 'learning', 'ai-assistant'];
+      sections.forEach(section => {
+        const element = document.getElementById(`${section}-section`);
+        if (section === sectionName) {
+          element.classList.remove('hidden');
+          element.classList.add('section-enter');
+          
+          if (section === 'learning') {
+            showLearningMode('selector');
+          }
+        } else {
+          element.classList.add('hidden');
+          element.classList.remove('section-enter');
+        }
+      });
+      
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showLearningMode(mode) {
+      document.getElementById('quiz-container').classList.add('hidden');
+      document.getElementById('results-container').classList.add('hidden');
+      document.getElementById('game-container').classList.add('hidden');
+      document.getElementById('game-results-container').classList.add('hidden');
+      
+      const modeSelector = document.getElementById('mode-selector');
+      
+      if (mode === 'selector') {
+        if (modeSelector) modeSelector.classList.remove('hidden');
+        return;
+      }
+      
+      if (modeSelector) modeSelector.classList.add('hidden');
+      
+      if (mode === 'quiz') {
+        document.getElementById('quiz-container').classList.remove('hidden');
+        if (!quizStarted) {
+          initQuiz();
+        }
+      } else if (mode === 'game') {
+        document.getElementById('game-container').classList.remove('hidden');
+        if (!gameStarted) {
+          initGame();
+        }
+      }
+    }
+
+    function initGame() {
+      gameStarted = true;
+      currentGameLevel = 0;
+      gameScore = 0;
+      displayGameLevel();
+    }
+
+    function displayGameLevel() {
+      const level = gameData[currentGameLevel];
+      document.getElementById('target-description').textContent = level.target;
+      document.getElementById('game-score').textContent = gameScore;
+      document.getElementById('game-level').textContent = `${currentGameLevel + 1}/${gameData.length}`;
+      
+      const optionsContainer = document.getElementById('game-options');
+      optionsContainer.innerHTML = '';
+      
+      level.options.forEach((option, index) => {
+        const optionDiv = document.createElement('div');
+        optionDiv.className = 'game-option-card bg-white rounded-xl p-6 cursor-pointer shadow-md border-2 border-gray-200 transition-all hover:scale-105 hover:border-purple-400';
+        optionDiv.onclick = () => selectGameOption(index, option.correct);
+        optionDiv.innerHTML = `
+          <div class="text-6xl mb-3 text-center emoji">${option.emoji}</div>
+          <p class="text-center font-semibold text-gray-800">${option.name}</p>
+        `;
+        optionsContainer.appendChild(optionDiv);
+      });
+      
+      document.getElementById('game-feedback').classList.add('hidden');
+      document.getElementById('game-next-btn').classList.add('hidden');
+    }
+
+    function selectGameOption(index, isCorrect) {
+      const optionsContainer = document.getElementById('game-options');
+      const options = optionsContainer.children;
+      
+      Array.from(options).forEach(opt => {
+        opt.onclick = null;
+        opt.style.cursor = 'not-allowed';
+        opt.style.opacity = '0.6';
+      });
+      
+      const selectedOption = options[index];
+      
+      if (isCorrect) {
+        selectedOption.classList.remove('border-gray-200');
+        selectedOption.classList.add('border-green-500', 'bg-green-50');
+        selectedOption.style.opacity = '1';
+        gameScore += 20;
+        playCorrectSound();
+        showGameFeedback(true, 'Chính xác!');
+      } else {
+        selectedOption.classList.remove('border-gray-200');
+        selectedOption.classList.add('border-red-500', 'bg-red-50');
+        selectedOption.style.opacity = '1';
+        playIncorrectSound();
+        
+        Array.from(options).forEach((opt, idx) => {
+          if (gameData[currentGameLevel].options[idx].correct) {
+            opt.classList.remove('border-gray-200');
+            opt.classList.add('border-green-500', 'bg-green-50');
+            opt.style.opacity = '1';
+          }
+        });
+        
+        showGameFeedback(false, 'Chưa đúng');
+      }
+      
+      document.getElementById('game-score').textContent = gameScore;
+      
+      if (currentGameLevel < gameData.length - 1) {
+        document.getElementById('game-next-btn').classList.remove('hidden');
+      } else {
+        setTimeout(() => showGameResults(), 1500);
+      }
+    }
+
+    function showGameFeedback(isCorrect, message) {
+      const feedbackContainer = document.getElementById('game-feedback');
+      const feedbackMessage = document.getElementById('game-feedback-message');
+      
+      feedbackContainer.classList.remove('hidden');
+      
+      if (isCorrect) {
+        feedbackMessage.className = 'p-6 rounded-lg text-center bg-green-100 border-2 border-green-500 text-green-900 font-semibold text-lg';
+      } else {
+        feedbackMessage.className = 'p-6 rounded-lg text-center bg-red-100 border-2 border-red-500 text-red-900 font-semibold text-lg';
+      }
+      
+      feedbackMessage.textContent = message;
+    }
+
+    function nextGameLevel() {
+      if (currentGameLevel < gameData.length - 1) {
+        currentGameLevel++;
+        displayGameLevel();
+      }
+    }
+
+    function showGameResults() {
+      document.getElementById('game-container').classList.add('hidden');
+      document.getElementById('game-results-container').classList.remove('hidden');
+      
+      document.getElementById('game-results-score').textContent = gameScore;
+      document.getElementById('game-results-emoji').textContent = '🏆';
+      document.getElementById('game-results-title').textContent = 'Hoàn thành!';
+      document.getElementById('game-results-message').textContent = 'Tuyệt vời!';
+    }
+
+    function restartGame() {
+      document.getElementById('game-results-container').classList.add('hidden');
+      document.getElementById('game-container').classList.remove('hidden');
+      gameStarted = false;
+      initGame();
+    }
+
+    function initQuiz() {
+      quizStarted = true;
+      currentQuestion = 0;
+      userAnswers = new Array(quizData.length).fill(null);
+      displayQuestion();
+    }
+
+    function displayQuestion() {
+      const question = quizData[currentQuestion];
+      document.getElementById('question-text').textContent = `Câu ${currentQuestion + 1}: ${question.question}`;
+      
+      const optionsContainer = document.getElementById('options-container');
+      optionsContainer.innerHTML = '';
+      
+      question.options.forEach((option, index) => {
+        const optionDiv = document.createElement('div');
+        optionDiv.className = `quiz-option p-4 rounded-lg border-2 border-gray-200 ${userAnswers[currentQuestion] === index ? 'selected' : ''}`;
+        optionDiv.onclick = () => selectOption(index);
+        optionDiv.innerHTML = `
+          <div class="flex items-center gap-3">
+            <div class="w-6 h-6 rounded-full border-2 border-gray-400 flex items-center justify-center">
+              ${userAnswers[currentQuestion] === index ? '<div class="w-3 h-3 rounded-full bg-blue-600"></div>' : ''}
+            </div>
+            <span class="text-gray-800">${option}</span>
+          </div>
+        `;
+        optionsContainer.appendChild(optionDiv);
+      });
+      
+      updateProgress();
+      updateButtons();
+      document.getElementById('feedback-container').classList.add('hidden');
+    }
+
+    function selectOption(index) {
+      userAnswers[currentQuestion] = index;
+      
+      if (index === quizData[currentQuestion].correct) {
+        playCorrectSound();
+      } else {
+        playIncorrectSound();
+      }
+      
+      displayQuestion();
+    }
+
+    function updateProgress() {
+      const progress = ((currentQuestion + 1) / quizData.length) * 100;
+      document.getElementById('quiz-progress').textContent = `Câu ${currentQuestion + 1}/${quizData.length}`;
+      document.getElementById('quiz-progress-bar').style.width = `${progress}%`;
+    }
+
+    function updateButtons() {
+      document.getElementById('prev-btn').disabled = currentQuestion === 0;
+      document.getElementById('next-btn').disabled = userAnswers[currentQuestion] === null;
+      
+      if (currentQuestion === quizData.length - 1) {
+        document.getElementById('next-btn').classList.add('hidden');
+        document.getElementById('submit-btn').classList.remove('hidden');
+      } else {
+        document.getElementById('next-btn').classList.remove('hidden');
+        document.getElementById('submit-btn').classList.add('hidden');
+      }
+    }
+
+    function previousQuestion() {
+      if (currentQuestion > 0) {
+        currentQuestion--;
+        displayQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (currentQuestion < quizData.length - 1 && userAnswers[currentQuestion] !== null) {
+        currentQuestion++;
+        displayQuestion();
+      }
+    }
+
+    function submitQuiz() {
+      let score = 0;
+      userAnswers.forEach((answer, index) => {
+        if (answer === quizData[index].correct) {
+          score++;
+        }
+      });
+      
+      showResults(score);
+    }
+
+    function showResults(score) {
+      document.getElementById('quiz-container').classList.add('hidden');
+      document.getElementById('results-container').classList.remove('hidden');
+      
+      const percentage = Math.round((score / quizData.length) * 100);
+      document.getElementById('results-score').textContent = `${score}/${quizData.length}`;
+      document.getElementById('results-percentage').textContent = `${percentage}%`;
+      
+      document.getElementById('results-emoji').textContent = '🎉';
+      document.getElementById('results-title').textContent = 'Hoàn thành!';
+      document.getElementById('results-message').textContent = 'Tuyệt vời!';
+    }
+
+    function restartQuiz() {
+      document.getElementById('results-container').classList.add('hidden');
+      document.getElementById('quiz-container').classList.remove('hidden');
+      initQuiz();
+    }
+
+    let uploadedImage = null;
+
+    const uploadArea = document.getElementById('upload-area');
+    const imageInput = document.getElementById('image-input');
+
+    uploadArea.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      uploadArea.classList.add('drag-over');
+    });
+
+    uploadArea.addEventListener('dragleave', () => {
+      uploadArea.classList.remove('drag-over');
+    });
+
+    uploadArea.addEventListener('drop', (e) => {
+      e.preventDefault();
+      uploadArea.classList.remove('drag-over');
+      const files = e.dataTransfer.files;
+      if (files.length > 0) {
+        handleImageUpload(files[0]);
+      }
+    });
+
+    imageInput.addEventListener('change', (e) => {
+      if (e.target.files.length > 0) {
+        handleImageUpload(e.target.files[0]);
+      }
+    });
+
+    function handleImageUpload(file) {
+      if (!file.type.startsWith('image/')) {
+        showUploadError('Vui lòng chọn file ảnh');
+        return;
+      }
+
+      if (file.size > 5 * 1024 * 1024) {
+        showUploadError('Kích thước ảnh tối đa 5MB');
+        return;
+      }
+
+      uploadedImage = file;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        document.getElementById('preview-image').src = e.target.result;
+        document.getElementById('upload-section').classList.add('hidden');
+        document.getElementById('analysis-section').classList.remove('hidden');
+        analyzeImage();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function showUploadError(message) {
+      const errorDiv = document.createElement('div');
+      errorDiv.className = 'fixed top-4 right-4 bg-red-100 border-l-4 border-red-600 p-4 rounded-lg shadow-lg z-50';
+      errorDiv.innerHTML = `
+        <div class="flex items-center gap-3">
+          <span class="text-2xl emoji">⚠️</span>
+          <p class="text-red-800 font-semibold">${message}</p>
+        </div>
+      `;
+      document.body.appendChild(errorDiv);
+      setTimeout(() => errorDiv.remove(), 3000);
+    }
+
+    async function analyzeImage() {
+      document.getElementById('loading-state').classList.remove('hidden');
+      document.getElementById('analysis-results').classList.add('hidden');
+      
+      setTimeout(() => {
+        document.getElementById('loading-state').classList.add('hidden');
+        document.getElementById('analysis-results').classList.remove('hidden');
+        
+        document.getElementById('costume-type').textContent = 'Trang phục Dao Thanh Phán';
+        document.getElementById('patterns').textContent = 'Họa tiết thêu tay truyền thống';
+        document.getElementById('materials').textContent = 'Vải nhuộm chàm đen';
+        document.getElementById('cultural-meaning').textContent = 'Biểu tượng văn hóa dân tộc';
+        document.getElementById('additional-info').textContent = 'Chụp ảnh rõ hơn để phân tích chi tiết';
+      }, 2000);
+    }
+
+    function removeImage() {
+      uploadedImage = null;
+      document.getElementById('image-input').value = '';
+      document.getElementById('upload-section').classList.remove('hidden');
+      document.getElementById('analysis-section').classList.add('hidden');
+    }
+
+    async function onConfigChange(config) {
+      const customFont = config.font_family || defaultConfig.font_family;
+      const baseFontStack = 'Inter, -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Oxygen, Ubuntu, Cantarell, \'Helvetica Neue\', Arial, sans-serif';
+      const fontFamily = `${customFont}, ${baseFontStack}`;
+      const baseSize = config.font_size || defaultConfig.font_size;
+      
+      document.body.style.fontFamily = fontFamily;
+      
+      document.querySelectorAll('p, span, li, div, h1, h2, h3, h4, strong').forEach(el => {
+        if (!el.classList.contains('emoji')) {
+          el.style.fontFamily = fontFamily;
+        }
+      });
+      
+      const backgroundColor = config.background_color || defaultConfig.background_color;
+      const primaryActionColor = config.primary_action_color || defaultConfig.primary_action_color;
+      const textColor = config.text_color || defaultConfig.text_color;
+      const secondarySurfaceColor = config.secondary_surface_color || defaultConfig.secondary_surface_color;
+      const secondaryActionColor = config.secondary_action_color || defaultConfig.secondary_action_color;
+      
+      document.getElementById('app').style.background = `linear-gradient(to bottom right, ${backgroundColor}, ${backgroundColor})`;
+      
+      const header = document.querySelector('header');
+      if (header) {
+        header.style.background = `linear-gradient(to right, ${primaryActionColor}, ${primaryActionColor})`;
+      }
+      
+      document.querySelectorAll('.nav-btn').forEach((btn, index) => {
+        if (index === 0) {
+          btn.style.backgroundColor = primaryActionColor;
+        } else {
+          btn.style.backgroundColor = secondaryActionColor;
+        }
+      });
+      
+      document.querySelectorAll('.bg-white').forEach(el => {
+        el.style.backgroundColor = secondarySurfaceColor;
+      });
+      
+      document.querySelectorAll('p, li, span').forEach(el => {
+        el.style.color = textColor;
+      });
+      
+      const mainTitle = document.getElementById('main-title');
+      if (mainTitle) {
+        mainTitle.textContent = config.main_title || defaultConfig.main_title;
+        mainTitle.style.fontSize = `${baseSize * 2}px`;
+      }
+      
+      const introTitle = document.getElementById('intro-title');
+      if (introTitle) {
+        introTitle.textContent = config.intro_title || defaultConfig.intro_title;
+        introTitle.style.fontSize = `${baseSize * 1.75}px`;
+      }
+      
+      const costumeTitle = document.getElementById('costume-title');
+      if (costumeTitle) {
+        costumeTitle.textContent = config.costume_title || defaultConfig.costume_title;
+        costumeTitle.style.fontSize = `${baseSize * 1.75}px`;
+      }
+      
+      const photoLibraryTitle = document.getElementById('photo-library-title');
+      if (photoLibraryTitle) {
+        photoLibraryTitle.textContent = config.photo_library_title || defaultConfig.photo_library_title;
+        photoLibraryTitle.style.fontSize = `${baseSize * 1.75}px`;
+      }
+      
+      const videoLibraryTitle = document.getElementById('video-library-title');
+      if (videoLibraryTitle) {
+        videoLibraryTitle.textContent = config.video_library_title || defaultConfig.video_library_title;
+        videoLibraryTitle.style.fontSize = `${baseSize * 1.75}px`;
+      }
+      
+      const documentsTitle = document.getElementById('documents-title');
+      if (documentsTitle) {
+        documentsTitle.textContent = config.documents_title || defaultConfig.documents_title;
+        documentsTitle.style.fontSize = `${baseSize * 1.75}px`;
+      }
+
+      const learningTitle = document.getElementById('learning-title');
+      if (learningTitle) {
+        learningTitle.textContent = config.learning_title || defaultConfig.learning_title;
+        learningTitle.style.fontSize = `${baseSize * 1.75}px`;
+      }
+
+      const aiTitle = document.getElementById('ai-title');
+      if (aiTitle) {
+        aiTitle.textContent = config.ai_title || defaultConfig.ai_title;
+        aiTitle.style.fontSize = `${baseSize * 1.75}px`;
+      }
+      
+      document.querySelectorAll('h2').forEach(h2 => {
+        h2.style.fontSize = `${baseSize * 1.75}px`;
+      });
+      
+      document.querySelectorAll('h3').forEach(h3 => {
+        h3.style.fontSize = `${baseSize * 1.5}px`;
+      });
+      
+      document.querySelectorAll('h4').forEach(h4 => {
+        h4.style.fontSize = `${baseSize * 1.125}px`;
+      });
+      
+      document.querySelectorAll('p').forEach(p => {
+        p.style.fontSize = `${baseSize}px`;
+      });
+      
+      document.querySelectorAll('button').forEach(btn => {
+        btn.style.fontSize = `${baseSize * 0.9}px`;
+      });
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig: defaultConfig,
+        onConfigChange: onConfigChange,
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            {
+              get: () => config.background_color || defaultConfig.background_color,
+              set: (value) => {
+                config.background_color = value;
+                window.elementSdk.setConfig({ background_color: value });
+              }
+            },
+            {
+              get: () => config.secondary_surface_color || defaultConfig.secondary_surface_color,
+              set: (value) => {
+                config.secondary_surface_color = value;
+                window.elementSdk.setConfig({ secondary_surface_color: value });
+              }
+            },
+            {
+              get: () => config.text_color || defaultConfig.text_color,
+              set: (value) => {
+                config.text_color = value;
+                window.elementSdk.setConfig({ text_color: value });
+              }
+            },
+            {
+              get: () => config.primary_action_color || defaultConfig.primary_action_color,
+              set: (value) => {
+                config.primary_action_color = value;
+                window.elementSdk.setConfig({ primary_action_color: value });
+              }
+            },
+            {
+              get: () => config.secondary_action_color || defaultConfig.secondary_action_color,
+              set: (value) => {
+                config.secondary_action_color = value;
+                window.elementSdk.setConfig({ secondary_action_color: value });
+              }
+            }
+          ],
+          borderables: [],
+          fontEditable: {
+            get: () => config.font_family || defaultConfig.font_family,
+            set: (value) => {
+              config.font_family = value;
+              window.elementSdk.setConfig({ font_family: value });
+            }
+          },
+          fontSizeable: {
+            get: () => config.font_size || defaultConfig.font_size,
+            set: (value) => {
+              config.font_size = value;
+              window.elementSdk.setConfig({ font_size: value });
+            }
+          }
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ['main_title', config.main_title || defaultConfig.main_title],
+          ['intro_title', config.intro_title || defaultConfig.intro_title],
+          ['costume_title', config.costume_title || defaultConfig.costume_title],
+          ['photo_library_title', config.photo_library_title || defaultConfig.photo_library_title],
+          ['video_library_title', config.video_library_title || defaultConfig.video_library_title],
+          ['documents_title', config.documents_title || defaultConfig.documents_title],
+          ['learning_title', config.learning_title || defaultConfig.learning_title],
+          ['ai_title', config.ai_title || defaultConfig.ai_title]
+        ])
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initVisitorCounter();
+      
+      document.getElementById('nav-intro').addEventListener('click', () => showSection('intro'));
+      document.getElementById('nav-photo-library').addEventListener('click', () => showSection('photo-library'));
+      document.getElementById('nav-video-library').addEventListener('click', () => showSection('video-library'));
+      document.getElementById('nav-documents').addEventListener('click', () => showSection('documents'));
+      document.getElementById('nav-learning').addEventListener('click', () => showSection('learning'));
+      document.getElementById('nav-ai-assistant').addEventListener('click', () => showSection('ai-assistant'));
+
+      document.getElementById('quiz-mode-btn').addEventListener('click', () => showLearningMode('quiz'));
+      document.getElementById('game-mode-btn').addEventListener('click', () => showLearningMode('game'));
+      
+      document.getElementById('prev-btn').addEventListener('click', previousQuestion);
+      document.getElementById('next-btn').addEventListener('click', nextQuestion);
+      document.getElementById('submit-btn').addEventListener('click', submitQuiz);
+      document.getElementById('restart-quiz-btn').addEventListener('click', restartQuiz);
+      
+      document.getElementById('game-next-btn').addEventListener('click', nextGameLevel);
+      document.getElementById('restart-game-btn').addEventListener('click', restartGame);
+      
+      document.getElementById('select-image-btn').addEventListener('click', () => {
+        document.getElementById('image-input').click();
+      });
+      document.getElementById('remove-image-btn').addEventListener('click', removeImage);
+      document.getElementById('analyze-another-btn').addEventListener('click', removeImage);
+    });
+
+    function initVisitorCounter() {
+      const today = new Date().toISOString().split('T')[0];
+      const currentMonth = new Date().toISOString().slice(0, 7);
+      
+      let visitorData = localStorage.getItem('visitorData');
+      
+      if (visitorData) {
+        visitorData = JSON.parse(visitorData);
+      } else {
+        visitorData = {
+          todayDate: today,
+          todayCount: 24,
+          currentMonth: currentMonth,
+          monthlyCount: 850,
+          monthlyBase: 850,
+          dailyHistory: {},
+          lastVisit: null
+        };
+      }
+      
+      if (visitorData.todayDate !== today) {
+        if (visitorData.todayDate && visitorData.todayCount > 0) {
+          visitorData.dailyHistory[visitorData.todayDate] = visitorData.todayCount;
+        }
+        
+        visitorData.todayDate = today;
+        visitorData.todayCount = 24;
+      }
+      
+      if (visitorData.currentMonth !== currentMonth) {
+        visitorData.currentMonth = currentMonth;
+        visitorData.monthlyCount = 0;
+        visitorData.monthlyBase = 850;
+        visitorData.dailyHistory = {};
+      }
+      
+      if (visitorData.monthlyBase === undefined) {
+        visitorData.monthlyBase = 850;
+      }
+      
+      let monthlyTotal = visitorData.monthlyBase;
+      for (let date in visitorData.dailyHistory) {
+        if (date.startsWith(currentMonth)) {
+          monthlyTotal += visitorData.dailyHistory[date];
+        }
+      }
+      monthlyTotal += visitorData.todayCount;
+      
+      visitorData.lastVisit = new Date().toISOString();
+      
+      localStorage.setItem('visitorData', JSON.stringify(visitorData));
+      
+      updateVisitorDisplay(visitorData);
+      
+      animateCounter('today-count', visitorData.todayCount);
+      animateCounter('month-count', monthlyTotal);
+      
+      setInterval(() => {
+        autoIncrementVisitor();
+      }, 2 * 60 * 1000);
+    }
+    
+    function autoIncrementVisitor() {
+      const today = new Date().toISOString().split('T')[0];
+      const currentMonth = new Date().toISOString().slice(0, 7);
+      
+      let visitorData = localStorage.getItem('visitorData');
+      
+      if (visitorData) {
+        visitorData = JSON.parse(visitorData);
+        
+        if (visitorData.todayDate !== today) {
+          if (visitorData.todayDate && visitorData.todayCount > 0) {
+            visitorData.dailyHistory[visitorData.todayDate] = visitorData.todayCount;
+          }
+          
+          visitorData.todayDate = today;
+          visitorData.todayCount = 24;
+        }
+        
+        if (visitorData.currentMonth !== currentMonth) {
+          visitorData.currentMonth = currentMonth;
+          visitorData.monthlyBase = 850;
+          visitorData.dailyHistory = {};
+        }
+        
+        if (visitorData.monthlyBase === undefined) {
+          visitorData.monthlyBase = 850;
+        }
+        
+        visitorData.todayCount += 5;
+        visitorData.lastVisit = new Date().toISOString();
+        
+        let monthlyTotal = visitorData.monthlyBase;
+        for (let date in visitorData.dailyHistory) {
+          if (date.startsWith(currentMonth)) {
+            monthlyTotal += visitorData.dailyHistory[date];
+          }
+        }
+        monthlyTotal += visitorData.todayCount;
+        
+        localStorage.setItem('visitorData', JSON.stringify(visitorData));
+        
+        document.getElementById('today-count').textContent = visitorData.todayCount.toLocaleString('vi-VN');
+        document.getElementById('month-count').textContent = monthlyTotal.toLocaleString('vi-VN');
+        
+        if (visitorData.lastVisit) {
+          const lastVisitDate = new Date(visitorData.lastVisit);
+          const timeString = lastVisitDate.toLocaleTimeString('vi-VN', { 
+            hour: '2-digit', 
+            minute: '2-digit'
+          });
+          const dateString = lastVisitDate.toLocaleDateString('vi-VN', {
+            day: '2-digit',
+            month: '2-digit',
+            year: 'numeric'
+          });
+          document.getElementById('last-updated').textContent = `${dateString} ${timeString}`;
+        }
+      }
+    }
+    
+    function updateVisitorDisplay(data) {
+      const currentMonth = new Date().toISOString().slice(0, 7);
+      
+      if (data.monthlyBase === undefined) {
+        data.monthlyBase = 850;
+      }
+      
+      let monthlyTotal = data.monthlyBase;
+      for (let date in data.dailyHistory) {
+        if (date.startsWith(currentMonth)) {
+          monthlyTotal += data.dailyHistory[date];
+        }
+      }
+      monthlyTotal += data.todayCount;
+      
+      document.getElementById('today-count').textContent = data.todayCount.toLocaleString('vi-VN');
+      document.getElementById('month-count').textContent = monthlyTotal.toLocaleString('vi-VN');
+      
+      if (data.lastVisit) {
+        const lastVisitDate = new Date(data.lastVisit);
+        const timeString = lastVisitDate.toLocaleTimeString('vi-VN', { 
+          hour: '2-digit', 
+          minute: '2-digit'
+        });
+        const dateString = lastVisitDate.toLocaleDateString('vi-VN', {
+          day: '2-digit',
+          month: '2-digit',
+          year: 'numeric'
+        });
+        document.getElementById('last-updated').textContent = `${dateString} ${timeString}`;
+      }
+    }
+    
+    function animateCounter(elementId, targetValue) {
+      const element = document.getElementById(elementId);
+      const duration = 1000;
+      const steps = 30;
+      const increment = targetValue / steps;
+      let current = 0;
+      let step = 0;
+      
+      const timer = setInterval(() => {
+        step++;
+        current = Math.min(Math.round(increment * step), targetValue);
+        element.textContent = current.toLocaleString('vi-VN');
+        
+        if (step >= steps) {
+          clearInterval(timer);
+          element.textContent = targetValue.toLocaleString('vi-VN');
+        }
+      }, duration / steps);
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9b55b073d2637164',t:'MTc2Njk3MzQ3NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
